@@ -20,6 +20,14 @@ namespace UPsystP
                 return CurrentUser.Role?.role_name ?? "Неизвестно";
             }
         }
+        public static string FullName
+        {
+            get
+            {
+                if (IsGuest || CurrentUser == null) return "Гость";
+                return CurrentUser.full_name ?? "Неизвестно";
+            }
+        }
 
         public static bool IsAdmin => RoleName == "Администратор";
         public static bool IsManager => RoleName == "Менеджер";

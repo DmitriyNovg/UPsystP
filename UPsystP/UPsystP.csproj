@@ -79,6 +79,7 @@
       <DependentUpon>BootshopDB.tt</DependentUpon>
     </Compile>
     <Compile Include="Converters\DiscountBackgroundConverter.cs" />
+    <Compile Include="Converters\InverseBooleanToVisibilityConverter.cs" />
     <Compile Include="LoginWindow.xaml.cs">
       <DependentUpon>LoginWindow.xaml</DependentUpon>
     </Compile>
@@ -101,6 +102,7 @@
     <Compile Include="Product.cs">
       <DependentUpon>BootshopDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Services\ProductCardModel.cs" />
     <Compile Include="Services\ProductPartial.cs" />
     <Compile Include="Product_Stock.cs">
       <DependentUpon>BootshopDB.tt</DependentUpon>
