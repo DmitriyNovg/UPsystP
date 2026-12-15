@@ -1,0 +1,60 @@
+﻿<Window x:Class="UPsystP.AddEditOrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление/Редактирование заказа" Height="550" Width="500"
+        Background="{StaticResource MainBg}"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
+        <StackPanel>
+            <TextBlock x:Name="txtWindowTitle" Text="Добавление нового заказа" FontSize="22" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+            <!-- ID заказа (только для чтения при редактировании) -->
+            <StackPanel x:Name="pnlId" Visibility="Collapsed" Margin="0,0,0,15">
+                <TextBlock Text="ID заказа:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtId" IsReadOnly="True" Background="LightGray" Padding="10,8" BorderThickness="0"/>
+            </StackPanel>
+
+            <!-- Артикул товара -->
+            <TextBlock Text="Артикул товара *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtArticle" Padding="10,8" Margin="0,0,0,15" ToolTip="Введите артикул товара из каталога"/>
+
+            <!-- Статус заказа -->
+            <TextBlock Text="Статус заказа *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbStatus" Padding="10,8" Margin="0,0,0,15">
+                <ComboBoxItem Content="Новый"/>
+                <ComboBoxItem Content="В обработке"/>
+                <ComboBoxItem Content="Готов к выдаче"/>
+                <ComboBoxItem Content="Выдан"/>
+                <ComboBoxItem Content="Отменен"/>
+            </ComboBox>
+
+            <!-- Пункт выдачи (ComboBox с полным адресом) -->
+            <TextBlock Text="Пункт выдачи *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbPickupPoint" Padding="10,8" Margin="0,0,0,15" DisplayMemberPath="FullAddress"/>
+
+            <!-- Дата заказа -->
+            <TextBlock Text="Дата заказа *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <DatePicker x:Name="dpOrderDate" Padding="10,8" Margin="0,0,0,15"/>
+
+            <!-- Дата выдачи -->
+            <TextBlock Text="Дата выдачи *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <DatePicker x:Name="dpDeliveryDate" Padding="10,8" Margin="0,0,0,25"/>
+
+            <!-- Код получения (автоматически генерируется, но можно изменить) -->
+            <TextBlock Text="Код получения" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtPickupCode" Padding="10,8" Margin="0,0,0,25" IsReadOnly="True" Background="LightGray"/>
+
+            <!-- Кнопки действий -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="Отмена" Style="{StaticResource SecondaryButton}" Height="45" FontSize="16" Click="BtnCancel_Click"/>
+                <Button Grid.Column="2" Content="💾 Сохранить" Style="{StaticResource AccentButton}" Height="45" FontSize="16" Click="BtnSave_Click"/>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
