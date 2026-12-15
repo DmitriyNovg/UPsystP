@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Data.Entity;
 using System.Windows.Media;
+using WSUniversalLib;
 
 namespace UPsystP
 {
@@ -63,6 +64,7 @@ namespace UPsystP
             {
                 btnTabOrders.Visibility = Visibility.Visible;
                 pnlFilter.Visibility = Visibility.Visible;
+                btnCalcPurchase.Visibility = Visibility.Visible;
             }
 
             if (SessionManager.IsAdmin)
@@ -70,6 +72,7 @@ namespace UPsystP
                 btnAddProduct.Visibility = Visibility.Visible;
                 btnDeleteProduct.Visibility = Visibility.Visible;
             }
+
         }
 
         private void SetActiveTab(Button activeTab)
@@ -363,5 +366,71 @@ namespace UPsystP
             }
             base.OnClosed(e);
         }
+        private void BtnCalcPurchase_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedCard == null)
+            {
+                MessageBox.Show("Выберите карточку товара для расчёта закупки.", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            Product product = selectedCard.Source;
+
+            // Маппинг строковых значений из БД в числовые ID по ТЗ
+            int categoryId = MapCategoryToId(product.category);
+            int supplierId = MapSupplierToId(product.supplier);
+
+            if (categoryId == -1 || supplierId == -1)
+            {
+                MessageBox.Show("Категория или поставщик товара не соответствуют справочнику расчёта.", "Ошибка расчёта", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Спрашиваем количество через простой диалог
+            string input = Microsoft.VisualBasic.Interaction.InputBox("Введите количество товара для заказа:", "Расчёт закупки", "10");
+            int count;
+            if (!int.TryParse(input, out count) || count <= 0)
+            {
+                MessageBox.Show("Некорректное количество.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            Calculation calc = new Calculation();
+            int qty = calc.GetQuantityForOrder(categoryId, supplierId, count, (float)product.price, (float)(product.discount ?? 0));
+
+            if (qty == -1)
+            {
+                MessageBox.Show("Некорректные данные для расчёта закупки.", "Ошибка расчёта", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            MessageBox.Show(
+                "Товар: " + product.name + " (" + product.article + ")\n" +
+                "Категория: " + product.category + " (ID " + categoryId + ")\n" +
+                "Поставщик: " + product.supplier + " (ID " + supplierId + ")\n" +
+                "Количество: " + count + " шт.\n" +
+                "Цена: " + product.price + " руб., скидка: " + (product.discount ?? 0) + "%\n\n" +
+                "Необходимо закупить: " + qty + " условных единиц",
+                "Расчёт закупочного объёма",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+
+        private int MapCategoryToId(string category)
+        {
+            if (string.IsNullOrEmpty(category)) return -1;
+            if (category.Contains("Женская")) return 1;
+            if (category.Contains("Мужская")) return 2;
+            return 3;
+        }
+
+        private int MapSupplierToId(string supplier)
+        {
+            if (string.IsNullOrEmpty(supplier)) return -1;
+            if (supplier == "Kari") return 1;
+            if (supplier == "Обувь для вас") return 2;
+            return -1;
+        }
     }
+
 }

@@ -75,6 +75,7 @@
 
                 <StackPanel Grid.Column="6" Orientation="Horizontal">
                     <Button x:Name="btnAddProduct" Content="Добавить товар" Style="{StaticResource AccentButton}" Margin="0,0,10,0" Click="BtnAddProduct_Click" Visibility="Collapsed"/>
+                    <Button x:Name="btnCalcPurchase" Content="Рассчитать закупку" Style="{StaticResource SecondaryButton}" Click="BtnCalcPurchase_Click" Visibility="Collapsed"/>
                     <Button x:Name="btnDeleteProduct" Content="Удалить" Style="{StaticResource SecondaryButton}" Click="BtnDeleteProduct_Click" Visibility="Collapsed"/>
                 </StackPanel>
             </Grid>
